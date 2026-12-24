@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b12" />
+    <meta name="description" content="SHIFT DRIVE — an open-world 3D driving sandbox by Glitchworks Game Studio. Drive Anywhere. Build Anything. Rewrite Reality." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>SHIFT DRIVE — Glitchworks Game Studio</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <style>
+      html, body { margin: 0; padding: 0; background: #080b12; color: #f5f7fa; overflow: hidden; height: 100%; }
+      #boot { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #101a2e, #080b12 70%); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      #boot.done { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+      .boot-inner { width: min(420px, 84vw); text-align: center; }
+      .boot-logo { font-size: 13px; letter-spacing: .34em; color: #94a3b8; margin-bottom: 10px; }
+      .boot-title { font-size: clamp(30px, 7vw, 46px); font-weight: 800; letter-spacing: .06em; margin: 0 0 4px; font-style: italic; }
+      .boot-title span { color: #00e5ff; }
+      .boot-slogan { color: #94a3b8; font-size: 13px; letter-spacing: .08em; margin: 0 0 26px; }
+      .boot-bar { height: 3px; background: rgba(148,163,184,.18); overflow: hidden; border-radius: 2px; }
+      .boot-bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #00e5ff, #8b5cf6); transition: width .25s ease; }
+      #boot-text { margin-top: 12px; font-size: 12px; color: #94a3b8; letter-spacing: .06em; min-height: 1.4em; }
+      .boot-error { text-align: left; }
+      .boot-error h2 { color: #ff7a8a; font-size: 18px; letter-spacing: .04em; }
+      .boot-error p { color: #cbd5e1; font-size: 13px; line-height: 1.55; }
+      .boot-error pre { background: #111827; border: 1px solid rgba(148,163,184,.2); padding: 8px 10px; font-size: 11px; color: #94a3b8; white-space: pre-wrap; max-height: 110px; overflow: auto; }
+      .boot-error button { background: #161d2b; color: #f5f7fa; border: 1px solid rgba(148,163,184,.3); padding: 10px 14px; margin: 8px 8px 0 0; font-size: 12px; letter-spacing: .08em; cursor: pointer; }
+      .boot-error button.primary { background: #00e5ff; color: #04121a; border-color: #00e5ff; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage" aria-label="SHIFT DRIVE game viewport"></div>
+      <div id="ui-root"></div>
+    </div>
+    <div id="boot">
+      <div class="boot-inner">
+        <div class="boot-logo">GLITCHWORKS GAME STUDIO</div>
+        <h1 class="boot-title">SHIFT<span>DRIVE</span></h1>
+        <p class="boot-slogan">Drive Anywhere. Build Anything. Rewrite Reality.</p>
+        <div class="boot-bar"><i id="boot-fill"></i></div>
+        <div id="boot-text">Starting engine…</div>
+      </div>
+    </div>
+    <noscript>
+      <div style="position:fixed;inset:0;z-index:200;background:#080b12;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui,sans-serif">
+        SHIFT DRIVE needs JavaScript and WebGL to run. Enable JavaScript in your browser and reload this page.
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
