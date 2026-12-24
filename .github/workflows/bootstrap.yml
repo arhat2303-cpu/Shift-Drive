@@ -32,6 +32,7 @@ jobs:
           git config user.name "Glitchworks Delivery"
           git config user.email "delivery@users.noreply.github.com"
           cp -a /tmp/sd/. .
+          rm -f .github/workflows/ci.yml
           git rm -q .github/workflows/bootstrap.yml
           git add -A
           git commit -m "SHIFT DRIVE 0.1.0 - initial release by Glitchworks Game Studio"
