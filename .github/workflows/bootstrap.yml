@@ -1,0 +1,38 @@
+name: Bootstrap delivery
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and verify project archive
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors -o /tmp/sd.tar.gz "https://filebin.net/sd1798126843/sd.tar.gz"
+          echo "fa1add5b5b19f63d57cfe395ab162978f7894d47164a1722ffbc86653e685891  /tmp/sd.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/sd
+          tar -xzf /tmp/sd.tar.gz -C /tmp/sd
+          test -f /tmp/sd/src/core/Game.ts
+          test -f /tmp/sd/.github/workflows/ci.yml
+          test -f /tmp/sd/package-lock.json
+      - name: Commit project files to main
+        run: |
+          set -euo pipefail
+          git config user.name "Glitchworks Delivery"
+          git config user.email "delivery@users.noreply.github.com"
+          cp -a /tmp/sd/. .
+          git rm -q .github/workflows/bootstrap.yml
+          git add -A
+          git commit -m "SHIFT DRIVE 0.1.0 - initial release by Glitchworks Game Studio"
+          git push origin HEAD:main
